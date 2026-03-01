@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PVA Calculator Mobile</title>
+    <style>
+        body { font-family: sans-serif; background-color: #1a1a1a; color: #ffffff; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .card { background: #2d2d2d; padding: 20px; border-radius: 12px; width: 100%; max-width: 350px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        h2 { text-align: center; color: #00ff88; font-size: 1.2rem; }
+        label { display: block; margin-top: 10px; font-size: 0.8rem; color: #bbb; }
+        input { width: 100%; padding: 12px; margin-top: 5px; border-radius: 6px; border: 1px solid #444; background: #3d3d3d; color: #fff; box-sizing: border-box; font-size: 1rem; }
+        button { width: 100%; padding: 15px; margin-top: 20px; border-radius: 6px; border: none; background: #00ff88; color: #000; font-weight: bold; font-size: 1rem; cursor: pointer; }
+        button:active { background: #00cc6e; }
+        #res { margin-top: 20px; padding: 15px; border-radius: 8px; background: #222; text-align: center; font-family: monospace; min-height: 60px; border-left: 5px solid #444; }
+        .green { color: #00ff00; font-weight: bold; }
+        .red { color: #ff4444; font-weight: bold; }
+        .white { color: #ffffff; font-weight: bold; }
+        
+        /* Style Tambahan buat Legalitas */
+        .legal-box { max-width: 350px; margin-top: 25px; padding: 10px; border-top: 1px solid #444; }
+        .legal-text { font-size: 0.65rem; color: #777; text-align: justify; line-height: 1.4; margin-bottom: 10px; }
+        .copyright { font-size: 0.7rem; color: #555; text-align: center; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>PVA CALCULATOR MOBILE</h2>
+    
+    <label>Close Today</label>
+    <input type="number" id="c" placeholder="Harga Close" step="any">
+    
+    <label>Previous Price</label>
+    <input type="number" id="p" placeholder="Harga Kemarin" step="any">
+
+    <label>Average Price</label>
+    <input type="number" id="a" placeholder="Harga Rata-rata" step="any">
+    
+    <label>Value (Jutaan)</label>
+    <input type="number" id="v" placeholder="Contoh: 104000" step="any">
+    
+    <label>Frequency</label>
+    <input type="number" id="f" placeholder="Jumlah Transaksi" step="any">
+
+    <button onclick="hitung()">HITUNG SKOR PVA</button>
+
+    <div id="res">Hasil akan muncul di sini...</div>
+
+    <div class="legal-box">
+        <p class="legal-text">
+            <strong>DISCLAIMER:</strong> Kalkulasi PVA ini bersifat matematis dan edukatif. Bukan merupakan ajakan atau rekomendasi beli/jual. Segala keputusan investasi dan risiko yang menyertainya sepenuhnya menjadi tanggung jawab pengguna.
+        </p>
+        <p class="legal-text">
+            <strong>PRIVASI:</strong> Semua data diproses secara lokal di browser Anda. Kami tidak menyimpan atau mengirimkan data input finansial Anda ke server manapun.
+        </p>
+    </div>
+</div>
+
+<div class="copyright">
+    © 2026 Muhammad Fahreza — Project Garuda
+</div>
+
+<script>
+    function hitung() {
+        const c = parseFloat(document.getElementById('c').value);
+        const p = parseFloat(document.getElementById('p').value);
+        const v = parseFloat(document.getElementById('v').value);
+        const f = parseFloat(document.getElementById('f').value);
+        const a = parseFloat(document.getElementById('a').value);
+
+        if (isNaN(c) || isNaN(p) || isNaN(v) || isNaN(f) || isNaN(a)) {
+            alert("Isi semua kolom dulu Banh!");
+            return;
+        }
+
+        if (f === 0 || a === 0) {
+            alert("Freq atau Avg gak boleh 0!");
+            return;
+        }
+
+        const pct = (c - p) / p;
+        const scoreBase = (((c - p) * v / f) / a) * pct;
+        const scorePercent = scoreBase * 100;
+
+        let status = "NEUTRAL";
+        let color = "white";
+
+        if (scoreBase >= 0.1) {
+            status = "🔥 HYPE / ACCUMULATION";
+            color = "green";
+        } else  {
+            status = "📉 DISTRIBUTION / LOW";
+            color = "red";
+        } 
+
+        document.getElementById('res').innerHTML = `
+            <div style="font-size: 0.7rem; color: #888;">SKOR PVA:</div>
+            <div class="${color}" style="font-size: 1.5rem;">${scorePercent.toFixed(2)}%</div>
+            <div style="margin-top: 8px; font-size: 0.8rem; color: #888;">Price Change: ${(pct*100).toFixed(2)}%</div>
+            <div class="${color}" style="font-size: 0.9rem; margin-top: 10px; border-top: 1px solid #444; padding-top: 10px;">${status}</div>
+        `;
+    }
+</script>
+
+</body>
+</html>
