@@ -63,14 +63,21 @@
 
 <script>
     function hitung() {
-        const c = parseFloat(document.getElementById('c').value);
-        const p = parseFloat(document.getElementById('p').value);
-        const v = parseFloat(document.getElementById('v').value);
-        const f = parseFloat(document.getElementById('f').value);
-        const a = parseFloat(document.getElementById('a').value);
+        // Fungsi pembantu untuk convert koma ke titik
+        const cleanInput = (id) => {
+            let val = document.getElementById(id).value;
+            // Mengubah koma menjadi titik agar bisa diproses parseFloat
+            return parseFloat(val.toString().replace(/,/g, '.'));
+        };
+
+        const c = cleanInput('c');
+        const p = cleanInput('p');
+        const v = cleanInput('v');
+        const f = cleanInput('f');
+        const a = cleanInput('a');
 
         if (isNaN(c) || isNaN(p) || isNaN(v) || isNaN(f) || isNaN(a)) {
-            alert("Isi semua kolom dulu Banh!");
+            alert("Isi semua kolom dengan angka yang benar ya! kalau pakai koma, pastikan sudah diganti dengan titik.");
             return;
         }
 
